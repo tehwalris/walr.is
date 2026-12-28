@@ -1,0 +1,26 @@
+# Build the site and deploy it to Vercel's production on every push to master
+# (or by hand: Actions > Deploy > Run workflow), with the project's own Vercel
+# settings. Needs three repository secrets: VERCEL_TOKEN (vercel.com/account/tokens),
+# VERCEL_ORG_ID and VERCEL_PROJECT_ID (the project's Settings > General, or
+# .vercel/project.json after `vercel link`).
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npx vercel@latest pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - run: npx vercel@latest build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - run: npx vercel@latest deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
