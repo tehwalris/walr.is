@@ -1,3 +1,7 @@
 {
-  "redirects": [{ "source": "/celeste", "destination": "/celeste/", "permanent": true }]
+  "routes": [
+    { "src": "/celeste", "status": 308, "headers": { "Location": "/celeste/" } },
+    { "src": "/", "has": [{ "type": "host", "value": "celeste.walr.is" }], "dest": "/celeste/index.html" },
+    { "src": "/(.*)", "has": [{ "type": "host", "value": "celeste.walr.is" }], "dest": "/celeste/$1" }
+  ]
 }
